@@ -21,6 +21,10 @@ By **Cybersecpwnerrr**. Inspired by and reusing code from [yo3gnd/fmtx](https://
 
 GPL-3.0, see `LICENSE`.
 
+## Demo
+**Tested On My Own Hardware!**
+<video src="demo/demo.mp4" controls width="600"></video>
+
 ## Install
 
 Copy `dist/audio_radio_player.fap` to `SD:/apps/Sub-GHz/`. Open Apps > Sub-GHz.
