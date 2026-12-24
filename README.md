@@ -3,6 +3,17 @@
 Plays WAV/MP3 from a Flipper Zero SD card on the speaker, or transmits it as FM-like audio
 through the internal radio or an external CC1101. Built for Momentum mntm-012 (API 87.1).
 
+> [!WARNING]
+> **Radio transmission and legal compliance**
+>
+> Audio Radio Player enables experimental Sub-GHz audio transmission. Radio regulations differ between countries and depend on frequency, output power, bandwidth, duty cycle, antenna characteristics and equipment conformity.
+>
+> A frequency appearing in this application does not mean that transmitting on it is legal.
+>
+> You are responsible for ensuring that your transmissions comply with local regulations. Do not use this software to bypass regional restrictions or transmit without the required authorization.
+>
+> See [LEGAL.md](LEGAL.md) for further information.
+
 ## Credits and license
 By **Cybersecpwnerrr**. Inspired by and reusing code from
 [yo3gnd/fmtx](https://github.com/yo3gnd/fmtx). MP3 decoding by minimp3 (lieff).
