@@ -24,9 +24,7 @@ GPL-3.0, see `LICENSE`.
 ## Demo
 **Tested On My Own Hardware!**
 
-<video width="600" controls>
-  <source src="demo/demo.mp4" type="video/mp4">
-</video>
+[▶ See Demo](https://github.com/CyberSecPwnerrr/flipper-audio-radio-player/blob/main/demo/demo.mp4)
 
 ## Install
 
