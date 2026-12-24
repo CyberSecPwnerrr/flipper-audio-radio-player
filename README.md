@@ -23,7 +23,10 @@ GPL-3.0, see `LICENSE`.
 
 ## Demo
 **Tested On My Own Hardware!**
-<video src="demo/demo.mp4" controls width="600"></video>
+
+<video width="600" controls>
+  <source src="demo/demo.mp4" type="video/mp4">
+</video>
 
 ## Install
 
