@@ -1,4 +1,4 @@
-# Audio Radio Player v2.1
+# Audio Radio Player v2
 
 <div align="center">
 
