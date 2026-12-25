@@ -2,7 +2,7 @@
 
 # Audio Radio Player
 
-**v1.5 · Flipper Zero · Momentum mntm-012 (API 87.1)**
+**v1.0 · Flipper Zero · Momentum mntm-012 (API 87.1)**
 
 Play WAV and MP3 audio from your Flipper Zero SD card through the speaker, or experiment with Sub-GHz audio transmission using the internal radio or an external CC1101 module.
 
