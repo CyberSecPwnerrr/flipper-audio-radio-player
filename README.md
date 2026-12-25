@@ -46,6 +46,11 @@ Plays WAV/MP3 from a Flipper Zero SD card on the speaker, or transmits it as FM-
 - [Credits and license](#credits-and-license)
 - [Changes from fmtx](#changes-from-fmtx)
 
+## Menu
+<div align="center">
+  <img src="demo/menu.gif" alt="Audio Radio Player Menu" width="300">
+</div>
+
 ## Overview
 
 Audio Radio Player plays WAV and MP3 files stored on a Flipper Zero SD card. Audio can be previewed through the device speaker or transmitted experimentally as FM-like audio through the internal radio or an external CC1101 module.
