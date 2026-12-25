@@ -24,7 +24,7 @@ GPL-3.0, see `LICENSE`.
 ## Demo
 **Tested On My Own Hardware!**
 
-[▶ See Demo](https://github.com/CyberSecPwnerrr/flipper-audio-radio-player/blob/main/demo/demo.mp4)
+[▶ See Demo](https://cybersecpwnerrr.github.io/flipper-audio-radio-player/)
 
 ## Install
 
