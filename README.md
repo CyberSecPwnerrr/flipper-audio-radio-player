@@ -11,7 +11,7 @@ Plays WAV/MP3 from a Flipper Zero SD card on the speaker, or transmits it as FM-
 [![Last commit](https://img.shields.io/github/last-commit/CyberSecPwnerrr/flipper-audio-radio-player?style=for-the-badge&logo=git&color=informational)](https://github.com/CyberSecPwnerrr/flipper-audio-radio-player/commits)
 [![License: GPL-3.0](https://img.shields.io/badge/License-GPL--3.0-blue?style=for-the-badge)](LICENSE)
 
-[**Watch the demo**](https://cybersecpwnerrr.github.io/flipper-audio-radio-player/) · [Installation](#installation) · [Usage](#usage) · [External CC1101](#external-cc1101) · [Legal disclaimer](#legal-disclaimer)
+[**Watch the demo**](https://cybersecpwnerrr.github.io/flipper-audio-radio-player/demo/) · [Installation](#installation) · [Usage](#usage) · [External CC1101](#external-cc1101) · [Legal disclaimer](#legal-disclaimer)
 
 </div>
 
