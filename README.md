@@ -6,12 +6,13 @@
 
 Play WAV and MP3 audio from your Flipper Zero SD card through the speaker, or experiment with Sub-GHz audio transmission using the internal radio or an external CC1101 module.
 
-[![GitHub stars](https://img.shields.io/github/stars/Cybersecpwnerrr/flipper-audio-radio-player?style=for-the-badge&logo=github&color=181717)](https://github.com/Cybersecpwnerrr/flipper-audio-radio-player/stargazers)
-[![GitHub forks](https://img.shields.io/github/forks/Cybersecpwnerrr/flipper-audio-radio-player?style=for-the-badge&logo=github&color=181717)](https://github.com/Cybersecpwnerrr/flipper-audio-radio-player/network/members)
-[![Latest release](https://img.shields.io/github/v/release/Cybersecpwnerrr/flipper-audio-radio-player?style=for-the-badge&logo=github&color=blue)](https://github.com/Cybersecpwnerrr/flipper-audio-radio-player/releases)
-[![Release downloads](https://img.shields.io/github/downloads/Cybersecpwnerrr/flipper-audio-radio-player/total?style=for-the-badge&logo=github&color=blue)](https://github.com/Cybersecpwnerrr/flipper-audio-radio-player/releases)
-[![Last commit](https://img.shields.io/github/last-commit/Cybersecpwnerrr/flipper-audio-radio-player?style=for-the-badge&logo=git&color=informational)](https://github.com/Cybersecpwnerrr/flipper-audio-radio-player/commits)
-[![License: GPL-3.0](https://img.shields.io/badge/License-GPL--3.0-blue?style=for-the-badge)](LICENSE)
+[![Stars](https://img.shields.io/github/stars/CyberSecPwnerrr/flipper-audio-radio-player?style=for-the-badge&logo=github)](https://github.com/CyberSecPwnerrr/flipper-audio-radio-player/stargazers)
+
+[![Forks](https://img.shields.io/github/forks/CyberSecPwnerrr/flipper-audio-radio-player?style=for-the-badge&logo=github)](https://github.com/CyberSecPwnerrr/flipper-audio-radio-player/network/members)
+
+[![Last Commit](https://img.shields.io/github/last-commit/CyberSecPwnerrr/flipper-audio-radio-player?style=for-the-badge&logo=git)](https://github.com/CyberSecPwnerrr/flipper-audio-radio-player/commits)
+
+[![License](https://img.shields.io/github/license/CyberSecPwnerrr/flipper-audio-radio-player?style=for-the-badge)](LICENSE)
 
 [**▶ Watch the demo**](https://cybersecpwnerrr.github.io/flipper-audio-radio-player/) · [Installation](#installation) · [Usage](#usage) · [External-CC1101](#external-cc1101) · [Legal & compliance](#legal-disclaimer)
 
