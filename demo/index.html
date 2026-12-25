@@ -1,3 +1,4 @@
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -6,57 +7,276 @@
     <title>Flipper Audio Radio Player - Demo</title>
 
     <style>
-        body {
-            background: #0d1117;
-            color: #e6edf3;
-            font-family: Arial, sans-serif;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            min-height: 100vh;
-            margin: 0;
-            padding: 20px;
+        :root {
+            --bg: #0d1117;
+            --panel: #161b22;
+            --border: #30363d;
+            --text: #e6edf3;
+            --muted: #8b949e;
+            --blue: #58a6ff;
+        }
+
+        * {
             box-sizing: border-box;
         }
 
+        body {
+            background: var(--bg);
+            color: var(--text);
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 40px 20px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: auto;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
         h1 {
-            font-size: 24px;
-            margin-bottom: 10px;
+            font-size: 32px;
+            margin-bottom: 12px;
         }
 
-        p {
-            color: #8b949e;
-            margin-bottom: 25px;
+        header p {
+            color: var(--muted);
+            font-size: 16px;
         }
 
-        video {
+        h2 {
+            font-size: 22px;
+            margin-bottom: 20px;
+        }
+
+        .section {
+            margin-bottom: 50px;
+        }
+
+        .card {
+            background: var(--panel);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 25px;
+        }
+
+        .media {
+            display: block;
             width: 100%;
             max-width: 900px;
-            border-radius: 12px;
-            border: 1px solid #30363d;
+            margin: auto;
+            border: 1px solid var(--border);
+            border-radius: 10px;
         }
 
-        a {
-            color: #58a6ff;
-            margin-top: 20px;
+        .menu-gif {
+            max-width: 350px;
+        }
+
+        .description {
+            color: var(--muted);
+            text-align: center;
+            margin-top: 15px;
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 15px;
+        }
+
+        .feature {
+            background: var(--panel);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 20px;
+        }
+
+        .feature h3 {
+            margin-top: 0;
+            font-size: 17px;
+        }
+
+        .feature p {
+            color: var(--muted);
+            font-size: 14px;
+            line-height: 1.6;
+            margin-bottom: 0;
+        }
+
+        .buttons {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 30px;
+        }
+
+        .button {
+            display: inline-block;
+            background: #21262d;
+            color: var(--text);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 12px 20px;
             text-decoration: none;
+            transition: background 0.2s;
+        }
+
+        .button:hover {
+            background: #30363d;
+        }
+
+        .button.primary {
+            background: #238636;
+            border-color: #238636;
+        }
+
+        .button.primary:hover {
+            background: #2ea043;
+        }
+
+        footer {
+            text-align: center;
+            color: var(--muted);
+            font-size: 14px;
+            border-top: 1px solid var(--border);
+            padding-top: 25px;
+            margin-top: 60px;
+        }
+
+        @media (max-width: 600px) {
+            h1 {
+                font-size: 25px;
+            }
+
+            body {
+                padding: 25px 15px;
+            }
+
+            .card {
+                padding: 15px;
+            }
         }
     </style>
 </head>
+
 <body>
+    <div class="container">
 
-    <h1>Flipper Audio Radio Player</h1>
-    <p>Project demonstration</p>
+        <header>
+            <h1>Flipper Audio Radio Player</h1>
+            <p>WAV and MP3 playback on the Flipper Zero</p>
 
-    <video controls playsinline preload="metadata">
-        <source src="demo.mp4" type="video/mp4">
-        Your browser does not support HTML video.
-    </video>
+            <div class="buttons">
+                <a class="button primary"
+                   href="https://github.com/CyberSecPwnerrr/flipper-audio-radio-player/releases">
+                    Download
+                </a>
 
-    <a href="https://github.com/CyberSecPwnerrr/flipper-audio-radio-player">
-        ← Back to GitHub Repository
-    </a>
+                <a class="button"
+                   href="https://github.com/CyberSecPwnerrr/flipper-audio-radio-player">
+                    GitHub Repository
+                </a>
+            </div>
+        </header>
 
+        <section class="section">
+            <h2>Menu Preview</h2>
+
+            <div class="card">
+                <img
+                    class="media menu-gif"
+                    src="demo/menu.gif"
+                    alt="Flipper Zero Audio Radio Player menu animation"
+                >
+
+                <p class="description">
+                    Audio Radio Player running on the Flipper Zero.
+                </p>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2>Demo</h2>
+
+            <div class="card">
+                <video class="media" controls playsinline preload="metadata">
+                    <source src="demo.mp4" type="video/mp4">
+                    Your browser does not support HTML video.
+                </video>
+
+                <p class="description">
+                    Project demonstration and playback overview.
+                </p>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2>Features</h2>
+
+            <div class="features">
+                <div class="feature">
+                    <h3>WAV / MP3 Playback</h3>
+                    <p>Play audio files stored on the Flipper Zero SD card.</p>
+                </div>
+
+                <div class="feature">
+                    <h3>Speaker Preview</h3>
+                    <p>Listen to audio directly through the Flipper Zero speaker.</p>
+                </div>
+
+                <div class="feature">
+                    <h3>Radio Options</h3>
+                    <p>Experimental audio transmission using the internal radio or external CC1101.</p>
+                </div>
+
+                <div class="feature">
+                    <h3>Audio Controls</h3>
+                    <p>Adjust gain, playback speed, voice filter and frequency.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2>Source & Installation</h2>
+
+            <div class="card">
+                <p>
+                    Download the latest release or build the application from source.
+                    See the GitHub README for installation instructions,
+                    build requirements and radio compliance information.
+                </p>
+
+                <div class="buttons">
+                    <a class="button primary"
+                       href="https://github.com/CyberSecPwnerrr/flipper-audio-radio-player/releases">
+                        Releases
+                    </a>
+
+                    <a class="button"
+                       href="https://github.com/CyberSecPwnerrr/flipper-audio-radio-player#installation">
+                        Installation Guide
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <footer>
+            Flipper Audio Radio Player · GPL-3.0
+            <br>
+            <a class="button"
+               href="https://github.com/CyberSecPwnerrr/flipper-audio-radio-player"
+               style="margin-top: 15px;">
+                ← Back to GitHub Repository
+            </a>
+        </footer>
+
+    </div>
 </body>
 </html>
+```
