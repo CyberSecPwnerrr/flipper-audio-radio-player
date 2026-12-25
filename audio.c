@@ -10,11 +10,13 @@
 typedef struct {
     AudioSink sink;
     void* ctx;
+    const volatile uint8_t* speed;
     uint32_t phase, count;
     int32_t sum;
 } Resampler;
 
 static bool push(Resampler* r, int32_t s, uint32_t rate) {
+    rate = rate * *r->speed / 100;
     r->sum += s;
     r->count++;
     r->phase += 8000;
@@ -118,12 +120,13 @@ out:
     return any ? NULL : "Corrupted MP3";
 }
 
-const char* audio_run(const char* path, AudioSink sink, void* ctx, volatile uint8_t* progress) {
+const char* audio_run(const char* path, AudioSink sink, void* ctx, volatile uint8_t* progress,
+    const volatile uint8_t* speed) {
     if(!audio_supported(path)) return "Unsupported format";
     Storage* storage = furi_record_open(RECORD_STORAGE);
     File* f = storage_file_alloc(storage);
     uint8_t* buf = malloc(BUF);
-    Resampler r = {.sink = sink, .ctx = ctx};
+    Resampler r = {.sink = sink, .ctx = ctx, .speed = speed};
     const char* err = "Cannot open file";
     if(storage_file_open(f, path, FSAM_READ, FSOM_OPEN_EXISTING))
         err = has_ext(path, ".wav") ? wav(f, buf, &r, progress) : mp3(f, buf, &r, progress);

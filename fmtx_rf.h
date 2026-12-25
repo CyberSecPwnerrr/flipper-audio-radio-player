@@ -40,6 +40,8 @@ typedef struct {
     bool power_started;
     const char* ext_err;
     const char* int_err;
+    float limit;
+    bool busy;
 } Rf;
 
 void rfinit(Rf* rf, uint32_t hz);
@@ -49,6 +51,7 @@ bool rfexternal(Rf* rf);
 bool rfstart(Rf* rf);
 bool rfresume(Rf* rf);
 void rfpause(Rf* rf);
+bool rfbusy(Rf* rf);
 void rfstop(Rf* rf);
 void rfledidle(void);
 void rfledoff(void);

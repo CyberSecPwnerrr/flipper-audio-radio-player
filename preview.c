@@ -8,12 +8,14 @@
 static uint16_t ring[PREVIEW_SIZE];
 static uint16_t head;
 static bool started;
+static bool paused;
 
 bool preview_start(void) {
     if(!furi_hal_speaker_acquire(500)) return false;
     for(int i = 0; i < PREVIEW_SIZE; i++) ring[i] = 128;
     head = 0;
     started = false;
+    paused = false;
 
     furi_hal_speaker_start(1000, 1.0f);
     LL_TIM_SetPrescaler(TIM16, 1);
@@ -49,11 +51,25 @@ bool preview_put(int16_t sample) {
     if(next == playing) return false;
     ring[head] = (sample + 32768) >> 8;
     head = next;
-    if(!started && head >= PREVIEW_SIZE / 2) {
+    if(!paused && !started && head >= PREVIEW_SIZE / 2) {
         LL_TIM_EnableCounter(TIM2);
         started = true;
     }
     return true;
+}
+
+void preview_pause(bool pause) {
+    paused = pause;
+    if(!started) return;
+    if(pause)
+        LL_TIM_DisableCounter(TIM2);
+    else
+        LL_TIM_EnableCounter(TIM2);
+}
+
+uint16_t preview_used(void) {
+    uint16_t playing = (PREVIEW_SIZE - LL_DMA_GetDataLength(DMA_CH)) % PREVIEW_SIZE;
+    return (head + PREVIEW_SIZE - playing) % PREVIEW_SIZE;
 }
 
 void preview_stop(void) {
