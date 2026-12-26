@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Flipper Audio Radio Player By Cybersecpwnerrr</title>
+<title>Flipper Audio Radio Player v2.1</title>
 <meta name="description" content="WAV/MP3 player for Flipper Zero with speaker preview, experimental FM-like transmission and a receive-only scanner.">
 <meta name="color-scheme" content="dark">
 <link rel="icon" type="image/png" href="../icon.png">
@@ -52,12 +52,20 @@ aside h2{border:0;padding:0;font-size:14px}
 footer{margin-top:24px;border-top:1px solid var(--line);padding-top:14px;padding-bottom:20px;color:var(--muted);font-size:12px}
 @media(max-width:760px){.cols{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:500px){dl>div{grid-template-columns:1fr;gap:0}.readme{padding:12px}}
+.tree{font:12px/1.7 var(--mono);border:1px solid var(--line);border-radius:6px;padding:10px 12px}
+.tree ul{list-style:none;margin:0;padding:0 0 0 6px}
+.tree ul ul li{position:relative;padding-left:16px}
+.tree ul ul li::before{content:"";position:absolute;left:0;top:0;bottom:0;border-left:1px solid var(--line)}
+.tree ul ul li::after{content:"";position:absolute;left:0;top:10px;width:10px;border-top:1px solid var(--line)}
+.tree ul ul li:last-child::before{bottom:auto;height:11px}
+.tree>ul{padding:0}
+video{max-width:512px;margin:auto}
 </style>
 </head>
 <body>
 <div class="top"><div class="wrap">
 <div class="path"><img src="../icon.png" alt=""><span><a href="https://github.com/CyberSecPwnerrr">CyberSecPwnerrr</a> / <a href="https://github.com/CyberSecPwnerrr/flipper-audio-radio-player"><b>flipper-audio-radio-player</b></a> <span class="ver">Public</span></span></div>
-<nav aria-label="Page sections"><a href="#features">Features</a><a href="#changelog">Changelog</a><a href="#demo">Demo</a><a href="#legal">Legal</a><a href="#install">Install</a></nav>
+<nav aria-label="Page sections"><a href="#features">Features</a><a href="#map">Overview</a><a href="#changelog">Changelog</a><a href="#demo">Demo</a><a href="#legal">Legal</a><a href="#install">Install</a></nav>
 </div></div>
 <div class="wrap cols">
 <main class="box"><span class="bar">README.md</span><div class="readme">
@@ -67,6 +75,7 @@ footer{margin-top:24px;border-top:1px solid var(--line);padding-top:14px;padding
 <figure><img src="menu.gif" width="802" height="391" alt="Animated Flipper Zero menu with the Sub-GHz folder among the apps"><figcaption>The Flipper Zero menu. The app is found under Apps &gt; Sub-GHz.</figcaption></figure>
 <section id="features"><h2>Features in v2.1</h2><dl class="box"><div><dt>Recent Files</dt><dd>Quick access to your last 5 audio files.</dd></div><div><dt>Text to Morse</dt><dd>Converts text into Morse code audio at 700 Hz. The speed control also changes the pace.</dd></div><div><dt>Sound modes</dt><dd>Flat keeps the original balance, Voice cuts bass, Bass boosts it. Small speakers cannot reproduce deep bass.</dd></div><div><dt>Auto Volume</dt><dd>Evens out quiet and loud parts.</dd></div><div><dt>Playback styles</dt><dd>Radio, Waveform and Minimal.</dd></div><div><dt>Listen mode</dt><dd>Receive-only scanner. Shows frequency and signal strength; does not play received audio.</dd></div><div><dt>Scan ranges</dt><dd>Walkie-talkie channels (LPD433, PMR446, FRS/GMRS), 70 cm (430–440 MHz), EU, North America or Rest of world bands, and custom ranges.</dd></div><div><dt>Saved slots</dt><dd>Save detected frequencies to 8 Saved slots.</dd></div><div><dt>Settings</dt><dd>Improved settings and saved configuration handling.</dd></div></dl></section>
 
+<section id="map"><h2>App overview</h2><div class="tree"><ul><li><b>Audio Radio Player</b><ul><li><b>Select Sound</b><ul><li>WAV / MP3 file</li><li>Text to Morse (700 Hz)</li><li>Recent files (last 5)</li></ul></li><li><b>Select Frequency</b><ul><li>Manual (digit by digit)</li><li><b>Preset</b><ul><li>EU</li><li>North America</li><li>Rest of world</li></ul></li><li>Saved (8 slots, hold OK to delete)</li></ul></li><li><b>Audio Preview</b><ul><li>Plays through the speaker</li></ul></li><li><b>Transmit</b><ul><li>Internal radio or external CC1101</li><li>Left / Right: tune 1 kHz</li></ul></li><li><b>Playback screen (Preview and Transmit)</b><ul><li>OK: start, pause, resume</li><li>Hold OK: Flat, Voice, Bass</li><li>Up / Down: gain 1–8</li><li>Hold Up / Down: speed 50–200%</li><li>Back: stop, press again to leave</li></ul></li><li><b>Listen (receive only)</b><ul><li>Walkie channels (LPD433, PMR446, FRS/GMRS)</li><li>70 cm: 430–440 MHz</li><li><b>Region bands</b><ul><li>EU</li><li>North America</li><li>Rest of world</li></ul></li><li>Custom range: from, to, step</li><li><b>Signal found</b><ul><li>Left: skip for 5 seconds</li><li>OK: use frequency</li><li>Right: save to Saved</li></ul></li></ul></li><li><b>Settings</b><ul><li>Radio: Auto, External, Internal</li><li>Sound: Flat, Voice, Bass boost</li><li>Audio gain: 1–8</li><li>Find module</li><li>Busy stop: signal threshold or Off</li><li>Save settings</li><li>TX timer: Off, 30, 60, 120 s</li><li>Look: Radio, Waveform, Minimal</li><li>Auto volume: On, Off</li></ul></li><li>Credits</li></ul></li></ul></div></section>
 <section id="changelog"><h2>Changelog</h2>
 <details open><summary>V2.1 <span class="ver latest">Latest</span><time datetime="2026-12-26">26 December 2026</time></summary><ul><li>Added Recent Files for the last 5 audio files.</li><li>Added Text to Morse.</li><li>Added Flat, Voice and Bass sound modes.</li><li>Added Auto Volume.</li><li>Added Radio, Waveform and Minimal playback styles.</li><li>Added Listen mode, a receive-only scanner.</li><li>Added scanning of walkie-talkie channels, 70 cm, regional bands and custom ranges.</li><li>Added saving detected frequencies to Saved slots.</li><li>Improved settings and saved configuration handling.</li><li>Updated the README and documentation.</li></ul><p><a href="https://github.com/CyberSecPwnerrr/flipper-audio-radio-player/releases/tag/V2.1">Release notes</a> &nbsp; <a href="https://github.com/CyberSecPwnerrr/flipper-audio-radio-player/releases/download/V2.1/audio_radio_player.fap">Download .fap</a></p></details>
 <details><summary>V2 <time datetime="2026-12-25">25 December 2026</time></summary><ul><li>Added better icons.</li><li>Added saving frequencies.</li><li>The release notes mention further changes without listing them.</li></ul><p><a href="https://github.com/CyberSecPwnerrr/flipper-audio-radio-player/releases/tag/V2">Release notes</a> &nbsp; <a href="https://github.com/CyberSecPwnerrr/flipper-audio-radio-player/releases/download/V2/audio_radio_player.fap">Download .fap</a></p></details>
