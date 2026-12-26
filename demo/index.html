@@ -1,62 +1,112 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Flipper Audio Radio Player - Demo</title>
-
-    <style>
-        body {
-            background: #0d1117;
-            color: #e6edf3;
-            font-family: Arial, sans-serif;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            min-height: 100vh;
-            margin: 0;
-            padding: 20px;
-            box-sizing: border-box;
-        }
-
-        h1 {
-            font-size: 24px;
-            margin-bottom: 10px;
-        }
-
-        p {
-            color: #8b949e;
-            margin-bottom: 25px;
-        }
-
-        video {
-            width: 100%;
-            max-width: 900px;
-            border-radius: 12px;
-            border: 1px solid #30363d;
-        }
-
-        a {
-            color: #58a6ff;
-            margin-top: 20px;
-            text-decoration: none;
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flipper Audio Radio Player By Cybersecpwnerrr</title>
+<meta name="description" content="WAV/MP3 player for Flipper Zero with speaker preview, experimental FM-like transmission and a receive-only scanner.">
+<meta name="color-scheme" content="dark">
+<link rel="icon" type="image/png" href="../icon.png">
+<style>
+:root{--bg:#0d1117;--panel:#151b23;--line:#3d444d;--text:#f0f6fc;--muted:#9198a1;--green:#3fb950;--amber:#d29922;--link:#4493f8;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif}
+.wrap{max-width:1012px;margin:auto;padding:0 16px}
+a{color:var(--link);text-decoration:none}a:hover{text-decoration:underline}
+a:focus-visible,summary:focus-visible,video:focus-visible{outline:2px solid var(--link)}
+.top{background:#010409;border-bottom:1px solid var(--line)}
+.path{display:flex;gap:8px;align-items:center;padding-top:12px;font-size:16px;overflow-wrap:anywhere}
+.path img{width:16px;height:16px;image-rendering:pixelated;background:var(--green)}
+nav{display:flex;gap:4px;overflow-x:auto;margin-top:8px}
+nav a{color:var(--text);padding:6px 8px 8px;border-bottom:2px solid transparent;white-space:nowrap}
+nav a:hover{text-decoration:none;border-color:var(--green)}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:24px;padding-top:16px}
+h1{font-size:20px;margin:0}
+h2{font-size:16px;margin:0 0 8px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+h3{font-size:14px;margin:0}
+.ver{font-size:12px;font-weight:500;color:var(--muted);border:1px solid var(--line);padding:0 7px;border-radius:20px;white-space:nowrap;vertical-align:middle}
+.latest{color:var(--green);border-color:var(--green)}
+.box{border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.bar{display:block;background:var(--panel);border-bottom:1px solid var(--line);padding:7px 12px;font:600 12px var(--mono)}
+.readme{padding:16px}
+figure{margin:0 auto;max-width:460px}
+figure img,video{display:block;width:100%;height:auto;border-radius:6px;background:#000}
+video{max-width:640px}
+figcaption{color:var(--muted);font-size:12px;text-align:center;padding-top:4px}
+section{padding-top:24px;scroll-margin-top:8px}
+dl{margin:0}
+dl>div{display:grid;grid-template-columns:130px 1fr;gap:12px;padding:5px 12px;border-top:1px solid var(--line)}
+dl>div:first-child{border-top:0}dl>div:nth-child(even){background:var(--panel)}
+dt{font-weight:600}dd{margin:0}
+details{border-top:1px solid var(--line);padding:6px 0}
+summary{cursor:pointer;font-weight:600}
+time{color:var(--muted);font-weight:400;font-size:12px;margin-left:8px}
+ul,ol{padding-left:20px;margin:6px 0}p{margin:8px 0}
+.note{border-left:3px solid var(--amber);padding:2px 0 2px 12px;margin:12px 0}
+.note h3{color:var(--amber)}
+code,pre{font:12px var(--mono);background:var(--panel)}code{padding:1px 4px}
+pre{border-radius:6px;padding:10px 12px;overflow-x:auto}pre code{padding:0}
+aside>div{border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:14px}
+aside h2{border:0;padding:0;font-size:14px}
+.btn{display:block;text-align:center;background:#238636;color:#fff;border-radius:6px;padding:5px 12px;font-weight:600;margin-top:8px}
+footer{margin-top:24px;border-top:1px solid var(--line);padding-top:14px;padding-bottom:20px;color:var(--muted);font-size:12px}
+@media(max-width:760px){.cols{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:500px){dl>div{grid-template-columns:1fr;gap:0}.readme{padding:12px}}
+</style>
 </head>
 <body>
+<div class="top"><div class="wrap">
+<div class="path"><img src="../icon.png" alt=""><span><a href="https://github.com/CyberSecPwnerrr">CyberSecPwnerrr</a> / <a href="https://github.com/CyberSecPwnerrr/flipper-audio-radio-player"><b>flipper-audio-radio-player</b></a> <span class="ver">Public</span></span></div>
+<nav aria-label="Page sections"><a href="#features">Features</a><a href="#changelog">Changelog</a><a href="#demo">Demo</a><a href="#legal">Legal</a><a href="#install">Install</a></nav>
+</div></div>
+<div class="wrap cols">
+<main class="box"><span class="bar">README.md</span><div class="readme">
 
-    <h1>Flipper Audio Radio Player</h1>
-    <p>Project demonstration</p>
+<h1>Flipper Audio Radio Player <span class="ver">v2.1</span></h1>
+<p>WAV/MP3 player with speaker preview, experimental FM-like transmit and a receive-only scanner.</p>
+<figure><img src="menu.gif" width="802" height="391" alt="Animated Flipper Zero menu with the Sub-GHz folder among the apps"><figcaption>The Flipper Zero menu. The app is found under Apps &gt; Sub-GHz.</figcaption></figure>
+<section id="features"><h2>Features in v2.1</h2><dl class="box"><div><dt>Recent Files</dt><dd>Quick access to your last 5 audio files.</dd></div><div><dt>Text to Morse</dt><dd>Converts text into Morse code audio at 700 Hz. The speed control also changes the pace.</dd></div><div><dt>Sound modes</dt><dd>Flat keeps the original balance, Voice cuts bass, Bass boosts it. Small speakers cannot reproduce deep bass.</dd></div><div><dt>Auto Volume</dt><dd>Evens out quiet and loud parts.</dd></div><div><dt>Playback styles</dt><dd>Radio, Waveform and Minimal.</dd></div><div><dt>Listen mode</dt><dd>Receive-only scanner. Shows frequency and signal strength; does not play received audio.</dd></div><div><dt>Scan ranges</dt><dd>Walkie-talkie channels (LPD433, PMR446, FRS/GMRS), 70 cm (430–440 MHz), EU, North America or Rest of world bands, and custom ranges.</dd></div><div><dt>Saved slots</dt><dd>Save detected frequencies to 8 Saved slots.</dd></div><div><dt>Settings</dt><dd>Improved settings and saved configuration handling.</dd></div></dl></section>
 
-    <video controls playsinline preload="metadata">
-        <source src="demo.mp4" type="video/mp4">
-        Your browser does not support HTML video.
-    </video>
+<section id="changelog"><h2>Changelog</h2>
+<details open><summary>V2.1 <span class="ver latest">Latest</span><time datetime="2026-12-26">26 December 2026</time></summary><ul><li>Added Recent Files for the last 5 audio files.</li><li>Added Text to Morse.</li><li>Added Flat, Voice and Bass sound modes.</li><li>Added Auto Volume.</li><li>Added Radio, Waveform and Minimal playback styles.</li><li>Added Listen mode, a receive-only scanner.</li><li>Added scanning of walkie-talkie channels, 70 cm, regional bands and custom ranges.</li><li>Added saving detected frequencies to Saved slots.</li><li>Improved settings and saved configuration handling.</li><li>Updated the README and documentation.</li></ul><p><a href="https://github.com/CyberSecPwnerrr/flipper-audio-radio-player/releases/tag/V2.1">Release notes</a> &nbsp; <a href="https://github.com/CyberSecPwnerrr/flipper-audio-radio-player/releases/download/V2.1/audio_radio_player.fap">Download .fap</a></p></details>
+<details><summary>V2 <time datetime="2026-12-25">25 December 2026</time></summary><ul><li>Added better icons.</li><li>Added saving frequencies.</li><li>The release notes mention further changes without listing them.</li></ul><p><a href="https://github.com/CyberSecPwnerrr/flipper-audio-radio-player/releases/tag/V2">Release notes</a> &nbsp; <a href="https://github.com/CyberSecPwnerrr/flipper-audio-radio-player/releases/download/V2/audio_radio_player.fap">Download .fap</a></p></details>
+<details><summary>V1 <time datetime="2026-12-25">25 December 2026</time></summary><p>First release: a compiled app for Momentum mntm-012.</p><p><a href="https://github.com/CyberSecPwnerrr/flipper-audio-radio-player/releases/tag/V1">Release notes</a> &nbsp; <a href="https://github.com/CyberSecPwnerrr/flipper-audio-radio-player/releases/download/V1/audio_radio_player.fap">Download .fap</a></p></details>
+</section>
 
-    <a href="https://github.com/CyberSecPwnerrr/flipper-audio-radio-player">
-        ← Back to GitHub Repository
-    </a>
+<section id="demo"><h2>Demo</h2><p>Tested on the author’s own hardware.</p>
+<div class="box"><video controls playsinline preload="metadata" width="1920" height="1080"><source src="demo-h264.mp4" type="video/mp4"><source src="demo.mp4" type="video/mp4">Your browser cannot play this video. <a href="demo.mp4">Download it</a>.</video></div></section>
 
+<section id="legal"><h2>Warning and legal disclaimer</h2>
+<div class="note"><h3>Radio transmission and legal compliance</h3>
+<p>This is an experimental tool, not a certified radio transmitter. A frequency unlocked by firmware is not a licence or authorization to transmit.</p>
+<p>Transmission legality depends on your country, frequency, power, duty cycle, bandwidth, modulation, antenna, equipment conformity and transmitted content.</p>
+<p><b>Never transmit on emergency, aviation, police or other protected radio-service frequencies.</b></p></div>
+<div class="note"><h3>Legal disclaimer</h3>
+<p>This is an experimental tool, provided without warranty. <b>You are responsible for every transmission.</b> This is not legal advice.</p>
+<ul><li>A frequency unlocked by firmware is not a licence. Limits on power, duty cycle, bandwidth, voice or music and equipment approval still apply.</li><li>The signal is wider and less clean than a certified radio’s and may cause interference.</li><li>Germany: check current Bundesnetzagentur rules for short-range devices, or hold an amateur licence and follow amateur rules (including identification and no music broadcasting).</li><li>USA: the 433 MHz unlicensed rules generally do not allow voice transmission.</li><li>Never transmit on emergency, aviation, police or other services’ frequencies.</li><li>Respect copyright in the audio you play.</li></ul>
+<p>For regulatory questions, consult the relevant national telecommunications authority.</p></div>
+<div class="note"><h3>Listen is receive-only</h3><p>Use it to find your own radio; listening in on others is restricted in some countries, including Germany.</p></div>
+<p><a href="https://github.com/CyberSecPwnerrr/flipper-audio-radio-player#regions-and-firmware-unlocked-bands">Firmware-unlocked bands by region</a> (not a list of legally authorized frequencies)</p></section>
+
+<section id="install"><h2>Compatibility and installation</h2>
+<dl class="box"><div><dt>Device</dt><dd>Flipper Zero</dd></div><div><dt>Firmware</dt><dd>Momentum mntm-012</dd></div><div><dt>API</dt><dd>87.1</dd></div><div><dt>Audio formats</dt><dd>WAV / MP3 (best: mono, 8 kHz, 16-bit PCM WAV)</dd></div><div><dt>Radio options</dt><dd>Auto, External, Internal</dd></div></dl>
+<ol><li><a href="https://github.com/CyberSecPwnerrr/flipper-audio-radio-player/releases/download/V2.1/audio_radio_player.fap">Download <code>audio_radio_player.fap</code></a> (also in <code>dist/</code> in the repository).</li><li>Copy it to <code>SD:/apps/Sub-GHz/</code>.</li><li>On the Flipper Zero, open <b>Apps &gt; Sub-GHz</b>.</li><li>Launch <b>Audio Radio Player</b>.</li></ol>
+<h3>Build from source</h3>
+<pre><code>pip install ufbt
+ufbt update --hw-target=f7 --local=flipper-z-f7-sdk-mntm-012.zip
+ufbt</code></pre>
+<p>Get the SDK zip from <a href="https://github.com/Next-Flip/Momentum-Firmware/releases">Momentum-Firmware releases</a>. See also <a href="https://github.com/CyberSecPwnerrr/flipper-audio-radio-player#installation">installation</a>, <a href="https://github.com/CyberSecPwnerrr/flipper-audio-radio-player#usage">controls and usage</a> and <a href="https://github.com/CyberSecPwnerrr/flipper-audio-radio-player#external-cc1101">external CC1101 wiring</a> in the README.</p>
+<p>Limitations: audio is 8 kHz and sounds rough over the air. High-rate stereo MP3s may stutter.</p></section>
+</div></main>
+<aside>
+<div><h2>About</h2><p>Plays WAV/MP3 from a Flipper Zero SD card on the speaker, or transmits it as FM-like audio through the internal radio or an external CC1101.</p><p><a href="https://github.com/CyberSecPwnerrr/flipper-audio-radio-player">GitHub repository</a><br><a href="#install">Installation instructions</a><br><a href="https://github.com/CyberSecPwnerrr/flipper-audio-radio-player/blob/main/LICENSE">GPL-3.0 license</a></p></div>
+<div><h2><a href="https://github.com/CyberSecPwnerrr/flipper-audio-radio-player/releases">Releases</a></h2><p>v2.1 <span class="ver latest">Latest</span></p><a class="btn" href="https://github.com/CyberSecPwnerrr/flipper-audio-radio-player/releases/download/V2.1/audio_radio_player.fap">Download .fap</a></div>
+<div><h2>Compatibility</h2><p>Flipper Zero<br>Momentum <code>mntm-012</code><br>API 87.1</p></div>
+</aside>
+</div>
+<footer class="wrap">
+<p><a href="https://github.com/CyberSecPwnerrr/flipper-audio-radio-player">GitHub repository</a> &nbsp; <a href="https://github.com/CyberSecPwnerrr/flipper-audio-radio-player/releases">Releases</a> &nbsp; <a href="https://github.com/CyberSecPwnerrr/flipper-audio-radio-player/blob/main/LICENSE">GPL-3.0 license</a></p>
+<p>Audio Radio Player v2.1, created by Cybersecpwnerrr. Inspired by and reusing code from <a href="https://github.com/yo3gnd/fmtx">yo3gnd/fmtx</a>. MP3 decoding by minimp3 (<a href="https://github.com/lieff">lieff</a>).</p>
+</footer>
 </body>
 </html>
