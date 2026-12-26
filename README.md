@@ -72,7 +72,7 @@ Version 2.1 adds sound customization, recent-file shortcuts, Text-to-Morse, auto
 
 **Tested on my own hardware!**
 
-[See the demo](https://cybersecpwnerrr.github.io/flipper-audio-radio-player/)
+[See the demo](https://cybersecpwnerrr.github.io/flipper-audio-radio-player/demo)
 
 ## Installation
 
