@@ -1,5 +1,6 @@
 #include "audio.h"
 #include <string.h>
+#include <math.h>
 #define MINIMP3_IMPLEMENTATION
 #define MINIMP3_ONLY_MP3
 #define MINIMP3_NO_SIMD
@@ -13,10 +14,28 @@ typedef struct {
     const volatile uint8_t* speed;
     uint32_t phase, count;
     int32_t sum;
+    uint32_t tuned;
+    float b0, a1, a2, z1, z2;
 } Resampler;
 
 static bool push(Resampler* r, int32_t s, uint32_t rate) {
     rate = rate * *r->speed / 100;
+    if(rate > 8000) {
+        if(r->tuned != rate) {
+            float w = 6.2831853f * 3400.0f / rate;
+            float alpha = sinf(w) * 0.7071f;
+            float a0 = 1.0f + alpha;
+            r->b0 = (1.0f - cosf(w)) / 2.0f / a0;
+            r->a1 = -2.0f * cosf(w) / a0;
+            r->a2 = (1.0f - alpha) / a0;
+            r->tuned = rate;
+        }
+        float x = s;
+        float y = r->b0 * x + r->z1;
+        r->z1 = 2.0f * r->b0 * x - r->a1 * y + r->z2;
+        r->z2 = r->b0 * x - r->a2 * y;
+        s = CLAMP(y, 32767.0f, -32767.0f);
+    }
     r->sum += s;
     r->count++;
     r->phase += 8000;

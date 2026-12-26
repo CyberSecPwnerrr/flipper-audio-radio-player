@@ -8,7 +8,7 @@ App(
     sources=["*.c"],
     fap_category="Sub-GHz",
     fap_icon="icon.png",
-    fap_version="1.0",
+    fap_version="2.1",
     fap_author="Cybersecpwnerrr",
     fap_description="WAV/MP3 player with CC1101 FM transmit. Based on yo3gnd/fmtx (GPL-3.0).",
 )

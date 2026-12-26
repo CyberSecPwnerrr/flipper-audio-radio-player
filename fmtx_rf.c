@@ -432,3 +432,48 @@ void rfrst(Rf* rf) {
     rf->slot = 0;
     rf->bit = false;
 }
+
+bool rfscanopen(Rf* rf) {
+    static uint8_t preset[sizeof(fmtx_preset)];
+    memcpy(preset, fmtx_preset, sizeof(preset));
+    for(size_t i = 0; i + 1 < sizeof(preset) && preset[i]; i += 2)
+        if(preset[i] == CC1101_MDMCFG4) preset[i + 1] = 0xF6;
+    if(rf->selected != FmtxRadioInternal && rfextopen(rf)) {
+        subghz_devices_reset(rf->device);
+        subghz_devices_idle(rf->device);
+        subghz_devices_load_preset(rf->device, FuriHalSubGhzPresetCustom, preset);
+        return true;
+    }
+    if(rf->selected == FmtxRadioExternal) return false;
+    furi_hal_subghz_reset();
+    furi_hal_subghz_idle();
+    furi_hal_subghz_load_custom_preset(preset);
+    furi_hal_gpio_init(furi_hal_subghz_get_data_gpio(), GpioModeInput, GpioPullNo, GpioSpeedLow);
+    return true;
+}
+float rfscanread(Rf* rf, uint32_t hz) {
+    float rssi;
+    if(rf->external) {
+        subghz_devices_idle(rf->device);
+        subghz_devices_set_frequency(rf->device, hz);
+        subghz_devices_set_rx(rf->device);
+        furi_delay_ms(3);
+        rssi = subghz_devices_get_rssi(rf->device);
+    } else {
+        furi_hal_subghz_idle();
+        furi_hal_subghz_set_frequency_and_path(hz);
+        furi_hal_subghz_rx();
+        furi_delay_ms(3);
+        rssi = furi_hal_subghz_get_rssi();
+    }
+    return rssi;
+}
+void rfscanclose(Rf* rf) {
+    if(rf->external) {
+        subghz_devices_idle(rf->device);
+        rfextclose(rf);
+    } else {
+        furi_hal_subghz_idle();
+        furi_hal_subghz_sleep();
+    }
+}
