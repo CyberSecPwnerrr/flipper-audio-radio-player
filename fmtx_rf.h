@@ -5,7 +5,7 @@
 #include <stdint.h>
 #include <lib/subghz/devices/devices.h>
 
-#define RINGSZ 8192U
+#define RINGSZ 4096U
 
 typedef enum {
     FmtxRadioAuto,

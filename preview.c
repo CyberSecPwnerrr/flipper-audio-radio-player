@@ -5,13 +5,14 @@
 #include <stm32wbxx_ll_dma.h>
 #define DMA_CH DMA1, LL_DMA_CHANNEL_1
 
-static uint16_t ring[PREVIEW_SIZE];
+static uint16_t* ring;
 static uint16_t head;
 static bool started;
 static bool paused;
 
 bool preview_start(void) {
     if(!furi_hal_speaker_acquire(500)) return false;
+    ring = malloc(PREVIEW_SIZE * sizeof(uint16_t));
     for(int i = 0; i < PREVIEW_SIZE; i++) ring[i] = 128;
     head = 0;
     started = false;
@@ -68,6 +69,7 @@ void preview_pause(bool pause) {
 }
 
 uint16_t preview_used(void) {
+    if(!ring) return 0;
     uint16_t playing = (PREVIEW_SIZE - LL_DMA_GetDataLength(DMA_CH)) % PREVIEW_SIZE;
     return (head + PREVIEW_SIZE - playing) % PREVIEW_SIZE;
 }
@@ -78,4 +80,6 @@ void preview_stop(void) {
     furi_hal_bus_disable(FuriHalBusTIM2);
     furi_hal_speaker_stop();
     furi_hal_speaker_release();
+    free(ring);
+    ring = NULL;
 }

@@ -73,6 +73,22 @@ to Saved (8 slots), OK uses it, Back stops. It shows frequency and strength only
 It checks only the steps you choose, and a very close handheld may be reported one channel off.
 Use it to find your own radio; listening in on others is restricted in some countries, including Germany.
 
+## Settings tabs and menu styles
+Settings has four tabs: Audio, Radio, Look and System. Left/Right changes tab, Up/Down picks a row,
+OK changes it. Menu style (Look tab): List, Compact, Custom, Large, Small or Carousel.
+Custom adds icon, highlight and info bar options.
+
+## Extras (v2.4)
+Repeat (on air only while a TX timer is set), start delay, screen always on, vibrate alerts,
+reset settings, free RAM display, and on Select Sound press Right for a 1 kHz test tone (speaker).
+
+## New in v2.5
+Hold Left/Right while playing to skip 10 s (long backward skips can take a moment).
+Settings > Audio > Play folder plays the folder in name order (on air only while a TX timer is set).
+Select Sound > Text to Morse > Saved Morse keeps your last 5 messages; hold OK to delete.
+The file screen warns about formats that may not play well. Listen > Signal meter shows live strength.
+Settings > HUD: Standard, Clean, Big or Custom play screen.
+
 ## External CC1101
 MOSI=pin 2, MISO=3, CSN=4, SCK=5, GDO0=6, GND=8. Power a bare 3.3 V module from pin 9.
 The app also turns on 5 V (pin 1) in Auto, External and Find module: use it only if your module

@@ -80,7 +80,7 @@ void rfhold(Rf* rf, uint8_t decisions) {
 static int16_t rfpop(Rf* rf) {
     uint16_t t;
     if(!rf->prime) {
-        uint16_t threshold = rf->drain ? 1U : 4096U;
+        uint16_t threshold = rf->drain ? 1U : 2048U;
         if(rfused(rf) < threshold) return 0;
         rf->prime = true;
     }

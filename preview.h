@@ -7,4 +7,4 @@ bool preview_put(int16_t sample);
 void preview_stop(void);
 void preview_pause(bool pause);
 uint16_t preview_used(void);
-#define PREVIEW_SIZE 8192
+#define PREVIEW_SIZE 4096
