@@ -141,6 +141,9 @@ Convert an input file with `ffmpeg`:
 ffmpeg -i input.mp3 -ac 1 -ar 8000 -c:a pcm_s16le output.wav
 ```
 
+OR
+Use My Website https://cybersecpwnerrr.github.io/flipper-audio-radio-player/demo/AudioConverter.html
+
 ## Time and transmit timer
 
 The play screen shows the position in the file.
